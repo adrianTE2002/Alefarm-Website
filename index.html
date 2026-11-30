@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>Document</title>
 </head>
 <body>
 
 <header>
   <a class="logo" href="index.html" aria-label="Alefarm Brewing – forside">
-    <img src="/img/Alefarm-logo-small.svg" alt="Alefarm Brewing logo">
+    <img src="img/Alefarm-logo-small.svg" alt="Alefarm Brewing logo">
   </a>
   <nav aria-label="Hovedmenu">
     <a href="shop.html">Shop</a>
@@ -150,14 +152,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-content h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
 .btns { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-top: .8rem; }
 
-.btn-solid, .btn-ghost, .btn {
-  font-family: var(--sans); font-size: .95rem; padding: .55rem 1.5rem;
-  border: 1px solid var(--ink); border-radius: 3px; display: inline-block;
-}
-.btn-solid { background: var(--ink); color: #fff; }
-.btn-ghost, .btn { background: transparent; color: var(--ink); }
-.btn-solid:hover { background: #333; }
-.btn-ghost:hover, .btn:hover { background: var(--ink); color: #fff; }
 
 /* ---------- Badge (lille produktboks) ---------- */
 .badge { position: relative; width: 100px; margin: 2rem 0 0 clamp(1.5rem, 7.5vw, 6rem); }

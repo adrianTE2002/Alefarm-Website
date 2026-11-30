@@ -1,4 +1,22 @@
 
-.btn-solid
+/* Knapper */
+.btn-solid, .btn-ghost, .btn {
+  font-family: var(--sans); font-size: .95rem; padding: .55rem 1.5rem;
+  border: 1px solid var(--ink); border-radius: 3px; display: inline-block;
+}
+.btn-solid { 
+background: var(--ink); 
+color: #fff; 
+}
+.btn-ghost, .btn { 
+background: transparent; 
+color: var(--ink); 
+}
+.btn-solid:hover { 
+background: #333; 
+}
+.btn-ghost:hover, .btn:hover { 
+background: var(--ink); 
+color: #fff; 
+}
 
-.btn-ghost
