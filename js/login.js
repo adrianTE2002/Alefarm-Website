@@ -100,17 +100,13 @@ class Login extends HTMLElement {
     this.shadowRoot.innerHTML = this.html;
   }
 }
-customElements.define("iform-login", Login);
-window.addEventListener("load", () => {
-  if (!localStorage.getItem("iform-totally-logged-in")) {
-    const div = document.createElement("div");
-    div.id = "totally-delete-me";
-    div.style.width = "100vw";
-    div.style.height = "100vh";
-    div.style.position = "fixed";
-    div.style.zIndex = "9999";
 
-    div.innerHTML = "<iform-login />";
-    document.body.prepend(div);
-  }
-});
+customElements.define("iform-login", Login);
+
+if (!localStorage.getItem("iform-totally-logged-in")) {
+  const div = document.createElement("div");
+  div.id = "totally-delete-me";
+  div.style.cssText = "position:fixed;inset:0;z-index:9999;";
+  div.innerHTML = "<iform-login></iform-login>";
+  document.body.prepend(div);
+}
