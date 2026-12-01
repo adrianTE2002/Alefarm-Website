@@ -1,0 +1,608 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600;6..72,700&family=Poppins:wght@400;500&display=swap");
+
+:root {
+  --bg: #f8f8f8;
+  --ink: #000;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Poppins", Arial, sans-serif;
+  --pad: clamp(1.25rem, 4.3vw, 3.2rem);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.4;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #c00;
+  outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* margin: 0 20px; */
+  padding: 24px 14px 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.logo img {
+  height: 52px;
+  width: auto;
+  padding-left: 15px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(1rem, 3vw, 2.6rem);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-right: 15px;
+}
+nav .cart {
+  font-weight: 400;
+}
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px);
+  min-height: 480px;
+  overflow: hidden;
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--pad);
+}
+.hero-content h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+/* ---------- Badge (lille produktboks) ---------- */
+/* ---------- Badge (nyhedsbrevskasse) ---------- */
+.badge {
+  position: fixed;
+  top: 60vh;
+  left: clamp(1rem, 7.5vw, 6rem);
+  z-index: 100;
+  width: 250px;
+}
+
+.badge .box {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.badge .box img {
+  grid-area: 1 / 1; /* lægger billederne oven på hinanden */
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.15s ease;
+}
+
+.badge .box .open {
+  opacity: 0;
+}
+
+.badge .box:hover .open,
+.badge .box:focus-visible .open {
+  opacity: 1;
+}
+
+.badge .box:hover .closed,
+.badge .box:focus-visible .closed {
+  opacity: 0;
+}
+
+.badge .close {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  max-width: 720px;
+  margin: clamp(3.5rem, 8vw, 6rem) auto clamp(4rem, 9vw, 7rem);
+  padding: 0 var(--pad);
+  text-align: center;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.55;
+}
+.intro p + p {
+  margin-top: 1.6rem;
+}
+
+/* ---------- Billedfelter ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1 / 1.5;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background: #fcfcfc;
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+.tile:hover img {
+  opacity: 0.8;
+}
+.tile span {
+  position: relative;
+  z-index: 1;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 0 0 0.7rem 1.6rem;
+}
+
+/* ---------- Footer: ambitions (lys del) ---------- */
+footer {
+  background: var(--bg);
+}
+.ambitions {
+  margin: clamp(4rem, 8vw, 6rem) var(--pad) 0;
+  border-top: 2px solid var(--ink);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+}
+.ambitions h2 {
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  line-height: 1.5;
+}
+.ambitions h2 b {
+  font-weight: 700;
+}
+
+.since {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: end;
+  gap: 2rem;
+}
+.small-logo {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin-top: 0.5rem;
+  margin-bottom: -30px; /* lukker det tynde hvide hår mellem logo og sort felt */
+}
+.since-text {
+  text-align: right;
+  padding-bottom: 2.5rem;
+}
+.since-text .year {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+.since-text .rule {
+  position: relative;
+  border-top: 2px solid var(--ink);
+  margin: 0.2rem 0 1.4rem;
+}
+.since-text .rule .btn {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  background: var(--bg);
+  font-size: 0.85rem;
+  padding: 0.35rem 1.3rem;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+.since-text .rule .btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.places {
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  line-height: 1.05;
+  padding-top: 1rem;
+}
+.places strong {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.places i {
+  font-style: normal;
+  font-weight: 300;
+  padding: 0 0.3rem;
+}
+
+/* ---------- Footer: sort del ---------- */
+.f-top,
+.f-bottom {
+  background: #000;
+  color: #fff;
+  font-family: var(--sans);
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+.f-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+.f-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(10rem, 18rem));
+  gap: 1.6rem 3rem;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+.f-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 14rem;
+}
+.f-btns a {
+  border: 1px solid #fff;
+  padding: 0.95rem 1rem;
+  text-align: center;
+  font-size: 1.15rem;
+}
+.f-btns a:hover {
+  background: #fff;
+  color: #000;
+}
+
+.f-bottom {
+  position: relative;
+  padding-top: 4.2rem;
+  padding-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, auto); /* var: repeat(3, auto) 1fr */
+  justify-content: center; /* var: space-between */
+  gap: 1rem 4rem;
+  font-size: 0.9rem;
+}
+.f-bottom::before {
+  content: "";
+  position: absolute;
+  top: 2.5rem;
+  left: var(--pad);
+  right: var(--pad);
+  height: 1px;
+  background: #fff;
+}
+.f-bottom .support {
+  position: absolute;
+  top: 2.5rem;
+  left: var(--pad);
+  background: var(--bg);
+  color: #000;
+  padding: 0.55rem 1.5rem;
+  font-size: 0.95rem;
+}
+.f-bottom ul {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+.f-bottom ul:first-of-type {
+  padding-left: 9rem;
+}
+.f-bottom .social {
+  font-size: 1rem; /* større tekst */
+  justify-self: end; /* kolonnen helt til højre */
+  justify-items: end; /* højrestiller links */
+  text-align: right;
+}
+.social a {
+  text-decoration: none; /* ingen streg normalt */
+}
+.social a:hover,
+.social a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Nyhedsbrev popup ---------- */
+.newsletter {
+  width: min(960px, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  overflow: auto;
+}
+.newsletter::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+html:has(.newsletter[open]) {
+  overflow: hidden;
+}
+
+.newsletter-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(600px, calc(100vh - 2rem));
+}
+.newsletter-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  contain: size; /* billedets størrelse styrer ikke popup'ens højde */
+}
+.newsletter-text {
+  align-self: center;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.newsletter-text h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.newsletter-text p {
+  margin: 0 0 1.5rem;
+}
+
+.newsletter form {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.newsletter input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 380px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #000;
+  border-radius: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+.newsletter input::placeholder {
+  color: #000;
+}
+
+.newsletter button[type="submit"] {
+  padding: 1rem 2.25rem;
+  border: 0;
+  border-radius: 0 12px 0 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.newsletter-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .newsletter-content {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .newsletter-image {
+    height: 200px;
+    contain: none;
+  }
+  .newsletter-text {
+    padding: 2rem 1.25rem;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .since {
+    grid-template-columns: 1fr;
+  }
+  .since-text {
+    text-align: left;
+    padding-bottom: 2rem;
+  }
+  .f-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .f-bottom ul:first-of-type {
+    padding-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  header {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  nav {
+    font-size: 0.8rem;
+    gap: 0.8rem;
+  }
+  .f-links {
+    grid-template-columns: 1fr;
+    font-size: 1.3rem;
+  }
+  .f-btns {
+    width: 100%;
+  }
+  .f-bottom {
+    grid-template-columns: 1fr;
+  }
+  .badge {
+    margin-left: var(--pad);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+}
+
+@media (min-width: 1101px) {
+  .f-bottom {
+    grid-template-columns: 1fr repeat(3, auto) 1fr;
+  }
+  .f-bottom ul:first-of-type {
+    grid-column: 2;
+    padding-left: 0;
+  }
+  .f-bottom .social {
+    grid-column: 5;
+  }
+}
+
+/* ---------- Shop ---------- */
+.shop {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem var(--pad) 5rem;
+}
+.shop > h1,
+.shop-intro {
+  text-align: center;
+}
+.shop-intro {
+  max-width: 520px;
+  margin: 1rem auto 3rem;
+  font-family: var(--sans);
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.product img,
+.product video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+.product h2 {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+.product p {
+  font-size: 0.85rem;
+}
+
+/* Stor video: fylder to kolonner */
+.product.featured {
+  grid-column: span 2;
+}
+.product.featured video {
+  aspect-ratio: 8 / 5; /* ca. samme højde som de andre øl */
+}
+
+@media (max-width: 900px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.product.featured {
+  align-self: start;
+}
+.product.featured video {
+  height: clamp(320px, 45vw, 600px);
+  aspect-ratio: auto;
+  object-position: top;
+  margin-top: -16px;
+}
