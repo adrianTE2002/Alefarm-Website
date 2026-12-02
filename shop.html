@@ -24,8 +24,41 @@
 
     <main>
       <section class="shop">
-        <h1>/ All beers</h1>
-        <p class="shop-intro">Our beers include our solid and refreshing core range of beers supplemented by seasonal offerings, new releases and collaborations.</p>
+        <h1><span>/</span> <span id="shop-title">All beers</span></h1>
+
+        <div class="shop-intro" id="shop-intro">
+          <p>Our beers include our solid and refreshing core range of beers supplemented by seasonal offerings, new releases and collaborations.</p>
+          <p>Our production is carried forward by an <b>explorative</b>, <b>creative</b> and <b>spontaneous</b> brewing philosophy.</p>
+        </div>
+
+        <p class="filters-label">Filters <span aria-hidden="true">↓</span></p>
+
+        <div class="filters">
+          <div class="dropdown" data-filter="availability" data-label="Availability">
+            <button type="button" class="dropdown-toggle" aria-expanded="false"><span class="dropdown-text">Availability</span><span aria-hidden="true">↓</span></button>
+            <ul class="dropdown-menu" hidden>
+              <li><button type="button" data-value="in-stock">In stock</button></li>
+              <li><button type="button" data-value="sold-out">Sold Out</button></li>
+            </ul>
+          </div>
+
+          <div class="dropdown" data-filter="season" data-label="Seasonal offers">
+            <button type="button" class="dropdown-toggle" aria-expanded="false"><span class="dropdown-text">Seasonal offers</span><span aria-hidden="true">↓</span></button>
+            <ul class="dropdown-menu" hidden>
+              <li><button type="button" data-value="christmas">Christmas beers</button></li>
+              <li><button type="button" data-value="black-month">Black month</button></li>
+            </ul>
+          </div>
+
+          <div class="dropdown" data-filter="type" data-label="All beers">
+            <button type="button" class="dropdown-toggle" aria-expanded="false"><span class="dropdown-text">All beers</span><span aria-hidden="true">↓</span></button>
+            <ul class="dropdown-menu" hidden>
+              <li><button type="button" data-value="can">Beers in can</button></li>
+              <li><button type="button" data-value="natural">Natural Beers</button></li>
+              <li><button type="button" data-value="barrel">Barrel Aged</button></li>
+            </ul>
+          </div>
+        </div>
 
         <div class="products" id="products"></div>
       </section>
