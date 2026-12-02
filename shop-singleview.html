@@ -6,20 +6,34 @@
     <link rel="stylesheet" href="css/custom.css" />
     <link rel="stylesheet" href="css/style.css" />
     <title>Snowglobe IPA / Alefarm Brewing</title>
+    <link rel="icon" href="favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png" />
   </head>
   <body>
     <header>
+      <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+
       <a class="logo" href="index.html" aria-label="Alefarm Brewing – forside">
         <img src="img/Alefarm-logo-small.svg" alt="Alefarm Brewing logo" />
       </a>
-      <nav aria-label="Hovedmenu">
+
+      <nav id="menu" aria-label="Hovedmenu">
+        <button type="button" class="menu-close" aria-label="Close menu">×</button>
         <a href="shop.html">Shop</a>
         <a href="/">Beer club</a>
         <a href="/">Brewery tours</a>
-        <a href="taproom.html">Locations</a>
+        <a href="/">Locations</a>
         <a href="/">About us</a>
         <a href="/" class="cart">cart ()</a>
       </nav>
+
+      <a class="cart-icon" href="/" aria-label="Cart">
+        <svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 10h26l-2 13H4z" />
+          <path d="M10 10V5h10v5" />
+        </svg>
+      </a>
     </header>
 
     <main>
@@ -129,7 +143,7 @@
         <ul class="social">
           <li><a href="#">Instagram /Taproom</a></li>
           <li><a href="#">Instagram /Brewery</a></li>
-          <li><a href="#">Facebok</a></li>
+          <li><a href="#">Facebook</a></li>
         </ul>
       </div>
     </footer>
@@ -171,6 +185,7 @@
     </script>
     <script src="js/login.js"></script>
     <script src="js/singleview.js"></script>
+    <script src="js/menu.js"></script>
   </body>
 
   <style></style>

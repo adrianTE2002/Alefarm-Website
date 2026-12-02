@@ -837,3 +837,225 @@ html:has(.newsletter[open]) {
   z-index: 2; /* teksten ligger foran videoen */
   margin-top: 4rem; /* mere afstand, fordi dåsen nu er større */
 }
+
+/* ---------- Taproom ---------- */
+.taproom-back {
+  display: inline-block;
+  padding: 1rem var(--pad) 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.taproom-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.taproom-hero {
+  align-items: stretch; /* billedet bliver lige så højt som teksten */
+}
+.taproom-hero > img {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  object-fit: cover;
+}
+.taproom-text {
+  padding-right: var(--pad);
+  max-width: 750px;
+}
+.taproom-text h1 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+.taproom-text p {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.45;
+}
+.taproom-text p + p {
+  margin-top: 1.4rem;
+}
+.taproom-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.taproom-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+}
+.taproom-gallery img {
+  width: 100%;
+  height: clamp(180px, 30vw, 320px);
+  object-fit: cover;
+}
+
+.hours {
+  padding: 3.5rem var(--pad) 1rem;
+  text-align: center;
+}
+.hours h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.hours dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 1.1rem 1rem;
+  margin-top: 1.75rem;
+  text-align: left;
+  font-family: var(--sans);
+}
+.hours dt {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .taproom-hero {
+    grid-template-columns: 1fr;
+  }
+  .taproom-text {
+    padding: 0 var(--pad);
+  }
+  .taproom-gallery {
+    grid-template-columns: 1fr;
+  }
+  .taproom-gallery img {
+    height: 220px;
+  }
+}
+.taproom-text p {
+  font-family: var(--sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+}
+.taproom-text p + h2 {
+  margin-top: 3.2rem; /* luft mellem afsnit og underoverskrift */
+}
+.taproom-text h2 {
+  margin-bottom: 1rem;
+}
+.taproom-text h2 + p {
+  margin-top: 0;
+}
+.taproom-hero {
+  margin-bottom: 0.5rem; /* luft mellem hero og de tre billeder */
+}
+@media (max-width: 700px) {
+  .taproom-text {
+    padding: 1.5rem 1.5rem 2rem; /* luft i siderne og under teksten */
+    max-width: none;
+  }
+  .taproom-text h1 {
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+  }
+  .taproom-text h2 {
+    font-size: 1.3rem;
+    margin: 2rem 0 0.75rem;
+  }
+  .taproom-text p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .taproom-text p + p {
+    margin-top: 1rem;
+  }
+  .taproom-text p + h2 {
+    margin-top: 2rem;
+  }
+}
+/* ---------- Burger-menu ---------- */
+.menu-toggle,
+.menu-close,
+.cart-icon {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px 18px 14px; /* før 20px 4px 14px */
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .logo {
+    justify-self: center;
+  }
+  .logo img {
+    height: 44px;
+  }
+
+  .cart-icon {
+    display: block;
+    justify-self: end;
+    color: var(--ink);
+  }
+
+  /* Fuldskærmsmenu */
+  header nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: #fff;
+    font-size: 2rem;
+    text-align: center;
+  }
+  header nav.open {
+    display: flex;
+  }
+  header nav .cart {
+    display: none; /* kurven har sit eget ikon på mobil */
+  }
+
+  .menu-close {
+    display: block;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+.logo img {
+  height: 34px; /* før 44px */
+}
