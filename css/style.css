@@ -1224,3 +1224,58 @@ html:has(.newsletter[open]) {
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
+/* ---------- Locations ---------- */
+.locations {
+  padding: 6rem var(--pad) 0;
+  text-align: center;
+}
+.locations h1 {
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+}
+.locations-intro {
+  max-width: 640px;
+  margin: 2rem auto 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 7rem auto 0;
+  text-align: left;
+}
+.location {
+  display: block;
+}
+.location span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+}
+.location img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+.location:hover img,
+.location:focus-visible img {
+  opacity: 0.8;
+}
+
+main + footer .ambitions {
+  margin-top: 6rem;
+}
+
+@media (max-width: 700px) {
+  .locations {
+    padding-top: 3.5rem;
+  }
+  .locations-grid {
+    grid-template-columns: 1fr;
+    margin-top: 3.5rem;
+  }
+}
