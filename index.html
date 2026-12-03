@@ -11,6 +11,37 @@
     <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png" />
   </head>
   <body>
+    <div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title">
+      <img class="age-logo" src="img/Alefarm-logo.svg" alt="Alefarm Brewing" />
+      <h1 id="age-title">Are you 18 or older?</h1>
+      <div class="age-btns">
+        <button type="button" class="age-yes" data-age="yes">YES, let me in!</button>
+        <button type="button" class="age-no" data-age="no">No...</button>
+      </div>
+    </div>
+    <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+      <img class="welcome-img" src="img/nyhedsbrev.jpeg" alt="" />
+
+      <div class="welcome-menu">
+        <img class="welcome-logo" src="img/Alefarm-logo.svg" alt="Alefarm Brewing" />
+        <h1 id="welcome-title" class="visually-hidden">Choose where to go</h1>
+
+        <button type="button" class="welcome-card" id="welcome-main">
+          <strong>Main site</strong>
+          <span>Buy beer, see it all</span>
+        </button>
+
+        <a class="welcome-card" href="locations.html">
+          <strong>Locations</strong>
+          <span>Learn about our local spots</span>
+        </a>
+
+        <div class="welcome-card disabled" aria-disabled="true">
+          <strong>Brewery tours</strong>
+          <span>Book your next tour here</span>
+        </div>
+      </div>
+    </div>
     <header>
       <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 
@@ -167,6 +198,7 @@
     </script>
     <script src="js/login.js"></script>
     <script src="js/menu.js"></script>
+    <script src="js/agegate.js"></script>
   </body>
 
   <style></style>
